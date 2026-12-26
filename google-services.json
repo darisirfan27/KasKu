@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "271929804073",
+    "project_id": "powerful-fragment-m4flp",
+    "storage_bucket": "powerful-fragment-m4flp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:271929804073:android:790935bde1022e44c82338",
+        "android_client_info": {
+          "package_name": "com.app.kasku"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "271929804073-od6i0c7h77nk960ifk7vuq8gme34ndhh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.kasku",
+            "certificate_hash": "91cb9f75778a5c58389c601a6ea0fd5f2a68cd89"
+          }
+        },
+        {
+          "client_id": "271929804073-4mc04m1n223lt8jb34mt05bqh7pf5ifh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2rXZfMFFqt-_vuEz6bzojMs0ZkUNdRPA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "271929804073-4mc04m1n223lt8jb34mt05bqh7pf5ifh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
