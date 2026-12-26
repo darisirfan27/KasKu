@@ -1,0 +1,8 @@
+{
+  "name": "KasKu — Pengelola Keuangan",
+  "description": "Aplikasi pencatat pemasukan, pengeluaran, grafik laporan keuangan bulanan, anggaran belanja, serta ekspor PDF dan Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
