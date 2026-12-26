@@ -47,7 +47,7 @@ jobs:
       - name: Build Debug APK
         run: |
           cd android
-          printf "\nsubprojects {\n    configurations.all {\n        resolutionStrategy {\n            force 'com.google.android.libraries.identity.googleid:googleid:1.1.1'\n            force 'androidx.credentials:credentials:1.2.0-rc01'\n            force 'androidx.credentials:credentials-play-services-auth:1.2.0-rc01'\n        }\n    }\n}\n" >> build.gradle
+          printf "\nsubprojects {\n    configurations.all {\n        resolutionStrategy {\n            force 'com.google.android.libraries.identity.googleid:googleid:1.1.1'\n            force 'androidx.credentials:credentials:1.2.0-rc01'\n            force 'androidx.credentials:credentials-play-services-auth:1.2.0-rc01'\n            force 'com.google.android.gms:play-services-auth:20.7.0'\n        }\n    }\n}\n" >> build.gradle
           chmod +x gradlew
           ./gradlew assembleDebug
           ./gradlew signingReport
