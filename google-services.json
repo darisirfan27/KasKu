@@ -15,7 +15,7 @@
       "oauth_client": [
         {
           "client_id": "271929804073-od6i0c7h77nk960ifk7vuq8gme34ndhh.apps.googleusercontent.com",
-          "client_type": 1,
+          "client_type": 3,
           "android_info": {
             "package_name": "com.app.kasku",
             "certificate_hash": "91cb9f75778a5c58389c601a6ea0fd5f2a68cd89"
