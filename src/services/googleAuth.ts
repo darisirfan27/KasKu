@@ -1,12 +1,16 @@
+import { Capacitor } from '@capacitor/core';
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 import { initializeApp } from 'firebase/app';
 import {
   getAuth,
   GoogleAuthProvider,
   onAuthStateChanged,
   reauthenticateWithPopup,
+  signInWithCredential,
   signInWithPopup,
   User,
 } from 'firebase/auth';
+
 import firebaseConfig from '../../firebase-applet-config.json';
 
 export const SCOPES = [
@@ -62,6 +66,22 @@ export async function googleSignIn(): Promise<{
 }> {
   try {
     isSigningIn = true;
+
+    if (Capacitor.isNativePlatform()) {
+      const result = await FirebaseAuthentication.signInWithGoogle({
+        scopes: SCOPES,
+      });
+      const idToken = result.credential?.idToken;
+      const accessToken = result.credential?.accessToken;
+      if (!idToken || !accessToken) {
+        throw new Error('Gagal mendapatkan token akses dari akun Google.');
+      }
+      const credential = GoogleAuthProvider.credential(idToken, accessToken);
+      const userCredential = await signInWithCredential(auth, credential);
+      cachedAccessToken = accessToken;
+      return { user: userCredential.user, accessToken: cachedAccessToken };
+    }
+
     const result = await signInWithPopup(auth, provider);
     const credential = GoogleAuthProvider.credentialFromResult(result);
     if (!credential?.accessToken) {
