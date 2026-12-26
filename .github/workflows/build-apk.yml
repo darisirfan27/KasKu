@@ -38,7 +38,24 @@ jobs:
 
       - name: Generate App Icon
         run: |
-          mkdir -p assets if [ -f "assets/icon.png" ]; then echo "Ditemukan di assets/icon.png" elif [ -f "icon.png" ]; then cp icon.png assets/icon.png else FOUND=$(find . -maxdepth 3 -iname "*icon*.png" -o -iname "*logo*.png" -o -iname "*kasku*.png" | head -n 1) if [ -n "$FOUND" ]; then echo "Menggunakan file logo: $FOUND" cp "$FOUND" assets/icon.png else echo "File PNG logo tidak ditemukan! Isi folder utama:" ls -la exit 1 fi fi npm install --legacy-peer-deps @capacitor/assets npx capacitor-assets generate --android
+          mkdir -p assets
+          if [ -f "/icon.png" ]; then
+            echo "Ditemukan di /icon.png"
+          elif [ -f "icon.png" ]; then
+            cp icon.png /icon.png
+          else
+            FOUND=$(find . -maxdepth 3 -iname "*icon*.png" -o -iname "*logo*.png" -o -iname "*kasku*.png" | head -n 1)
+            if [ -n "$FOUND" ]; then
+              echo "Menggunakan file logo: $FOUND"
+              cp "$FOUND" /icon.png
+            else
+              echo "File PNG logo tidak ditemukan! Isi folder utama:"
+              ls -la
+              exit 1
+            fi
+          fi
+          npm install --legacy-peer-deps @capacitor/assets
+          npx capacitor-assets generate --android
 
       - name: Build Debug APK
         run: |
