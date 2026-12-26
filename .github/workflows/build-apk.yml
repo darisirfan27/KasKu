@@ -47,6 +47,7 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
+          ./gradlew signingReport
           ./gradlew assembleDebug
 
       - name: Upload APK Artifact
