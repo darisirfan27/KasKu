@@ -36,6 +36,13 @@ jobs:
           npx cap add android || true
           npx cap sync android
 
+      - name: Generate App Icon
+        run: |
+          mkdir -p assets
+          cp icon.png assets/icon.png
+          npm install --legacy-peer-deps @capacitor/assets
+          npx capacitor-assets generate --android
+
       - name: Build Debug APK
         run: |
           cd android
