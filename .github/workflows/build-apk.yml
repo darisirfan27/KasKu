@@ -27,15 +27,15 @@ jobs:
       - name: Install dependencies & Build Web App
         run: |
           npm install --legacy-peer-deps
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor-firebase/authentication --legacy-peer-deps
+          npm install @capacitor/cli @capacitor/android --legacy-peer-deps
           npm run build
 
       - name: Initialize Capacitor Android
         run: |
-          npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android @capacitor-firebase/authentication
-          npx cap init "KasKu" "com.app.kasku" --web-dir dist || true
-          npx cap add android || true
-          cp google-services.json android/app/google-services.json || true
+          test -f capacitor.config.json || npx cap init "KasKu" "com.app.kasku" --web-dir dist
+          test -d android || npx cap add android
+          cp google-services.json android/app/google-services.json
+          grep -q "rgcfaIncludeGoogle" android/variables.gradle || printf "\next {\n    rgcfaIncludeGoogle = true\n}\n" >> android/variables.gradle
           npx cap sync android
 
       - name: Generate App Icon
@@ -48,11 +48,10 @@ jobs:
       - name: Build Debug APK
         run: |
           cd android
-          printf "\nsubprojects {\n    configurations.all {\n        resolutionStrategy {\n            force 'com.google.android.libraries.identity.googleid:googleid:1.1.1'\n            force 'androidx.credentials:credentials:1.2.0-rc01'\n            force 'androidx.credentials:credentials-play-services-auth:1.2.0-rc01'\n            force 'com.google.android.gms:play-services-auth:20.7.0'\n        }\n    }\n}\n" >> build.gradle
           chmod +x gradlew
           ./gradlew assembleDebug
           ./gradlew signingReport
-          
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
